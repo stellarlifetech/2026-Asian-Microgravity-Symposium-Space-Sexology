@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If this work is used, please cite it as below."
+title: "Space Sexology Sonification Lab"
+version: 1.0.0
+date-released: 2026-11-28
+type: software
+authors:
+  - family-names: Hernandez
+    given-names: Joannes Paulus T.
+    email: stellarlifetech@gmail.com
+abstract: >-
+  An interactive page that turns models of the human sexual response cycle in
+  Earth gravity, microgravity, and hypergravity into sound, a spectrogram, and an
+  animation. All space-health statements are hypotheses for research and are not
+  medical advice.
+license: CC-BY-NC-ND-4.0
+keywords:
+  - space sexology
+  - sonification
+  - microgravity
+  - human sexual response cycle
+repository-code: "https://github.com/stellarlifetech/2026-Asian-Microgravity-Symposium-Space-Sexology"
+url: "https://stellarlifetech.github.io/2026-Asian-Microgravity-Symposium-Space-Sexology/"
