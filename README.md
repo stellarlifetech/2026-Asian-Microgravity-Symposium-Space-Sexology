@@ -1,6 +1,6 @@
 # Space Sexology Sonification Lab
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24668309.svg)](https://doi.org/10.5281/zenodo.24668309)
 
 An interactive web page that turns research-style models into sound and animation. It has two tabs:
 
@@ -22,9 +22,9 @@ Open `index.html` in a browser, or visit the live page. Sound starts only after 
 
 ## Cite
 
-Hernandez, J. P. T. (2026). *Space Sexology Sonification Lab* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+Hernandez, J. P. T. (2026). *Space Sexology Sonification Lab* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24668309
 
-(Replace the DOI after the first Zenodo release. See `CITATION.cff`.)
+See `CITATION.cff` for machine-readable citation data.
 
 ## License
 
