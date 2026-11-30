@@ -2167,7 +2167,7 @@ const peaks = i => { const e = DATA[i].ev, o = []; for (let k = 2; k < e.length 
 }
 window.__pipeSA = () => SA; window.__axSrc = window.__axSrc || {}; window.__axSrc.p = () => ({ total: SA && SA.total, ST_MIN, ST_MAX, BASE, cmap, segs: null });
 window.__mods = window.__mods || {};
-window.__mods.pipe = { init() { if (inited) return; inited = true; labelBands(); setTimeout(() => preview('full'), 50); }, stop() { stopAll(); }, stat() { const o = {}; for (const k in cache) { const b = cache[k].buf; let nan = 0, mx = 0, ss = 0; for (let i = 0; i < b.length; i++) { const v = b[i]; if (!isFinite(v)) nan++; mx = Math.max(mx, Math.abs(v)); ss += v * v; } o[k] = { sec: +(b.length / SR).toFixed(1), nan, mx: +mx.toFixed(2), rms: +Math.sqrt(ss / b.length).toFixed(3) }; } return o; } };
+window.__mods.pipe = { init() { if (inited) return; inited = true; labelBands(); try { drawModel($('model'), plan('full')); } catch (e) {} setTimeout(() => preview('full'), 50); }, stop() { stopAll(); }, stat() { const o = {}; for (const k in cache) { const b = cache[k].buf; let nan = 0, mx = 0, ss = 0; for (let i = 0; i < b.length; i++) { const v = b[i]; if (!isFinite(v)) nan++; mx = Math.max(mx, Math.abs(v)); ss += v * v; } o[k] = { sec: +(b.length / SR).toFixed(1), nan, mx: +mx.toFixed(2), rms: +Math.sqrt(ss / b.length).toFixed(3) }; } return o; } };
 })();
 
 </script>
@@ -2463,7 +2463,7 @@ let inited = false;
 window.__modelSrc = () => ({ layout, total: lastP && lastP.total, DUR });
 window.__axSrc = window.__axSrc || {}; window.__axSrc.a = () => ({ total: lastP && lastP.total, segs: lastP && lastP.segs.map(q => ({ t0: q.t0 })), DUR, TMAX, ST_MIN, ST_MAX, BASE, cmap });
 window.__mods = window.__mods || {};
-window.__mods.arousal = { init() { if (inited) return; inited = true; labelBands(); setTimeout(() => preview('ab1'), 50); }, stop() { stopAll(); }, stat() { const o = {}; for (const k in cache) { const b = cache[k].buf; let nan = 0, mx = 0, ss = 0; for (let i = 0; i < b.length; i++) { const v = b[i]; if (!isFinite(v)) nan++; mx = Math.max(mx, Math.abs(v)); ss += v * v; } o[k] = { sec: +(b.length / SR).toFixed(1), nan, mx: +mx.toFixed(2), rms: +Math.sqrt(ss / b.length).toFixed(3) }; } return o; } };
+window.__mods.arousal = { init() { if (inited) return; inited = true; labelBands(); try { drawModel($('model'), plan('ab1')); } catch (e) {} setTimeout(() => preview('ab1'), 50); }, stop() { stopAll(); }, stat() { const o = {}; for (const k in cache) { const b = cache[k].buf; let nan = 0, mx = 0, ss = 0; for (let i = 0; i < b.length; i++) { const v = b[i]; if (!isFinite(v)) nan++; mx = Math.max(mx, Math.abs(v)); ss += v * v; } o[k] = { sec: +(b.length / SR).toFixed(1), nan, mx: +mx.toFixed(2), rms: +Math.sqrt(ss / b.length).toFixed(3) }; } return o; } };
 })();
 
 </script>
@@ -3109,17 +3109,17 @@ var TXT={Excitement:'The bud rises and the stem starts to firm. The leaves begin
 function phaseOf(A,dt,org){if(org!==null&&Math.abs(dt-org)<12)return 'Peak';if(org!==null&&dt>org)return 'Resolution';return A<0.5?'Excitement':'Plateau'}
 function feedNow(){
   var f=window.__roseFeed;
-  if(f&&performance.now()-f.tm<400){if(fol&&fol.dataset.n!=='live'+f.sc){fol.dataset.n='live'+f.sc;fol.textContent='Following the sound now playing.'}return {A:f.A,V:f.V,I:f.I,org:f.org,dt:f.dt,live:true}}
+  if(f&&performance.now()-f.tm<400){if(fol&&fol.dataset.n!=='live'+f.sc){fol.dataset.n='live'+f.sc;fol.textContent='Following the sound now playing.'}return {A:f.A,V:f.V,I:f.I,org:f.org,dt:f.dt,sc:f.sc||0,live:true}}
   var D=window.__roseData;if(!D||!sl)return {A:0.92,V:0.8,I:0.15,org:399,dt:396,live:false};
   var sg=window.__roseSegs&&window.__roseSegs(),seg=sg&&sg.length?sg[sg.length-1]:null,sc=seg?seg.sc:0,d=D[sc],dt=+sl.value,x=dt/800*(d.A.length-1),ip=window.__roseInterp;
   if(fol&&seg&&fol.dataset.n!==seg.name){fol.dataset.n=seg.name;fol.textContent='Showing: '+seg.name}
-  return {A:ip(d.A,x),V:ip(d.V,x),I:ip(d.I,x),org:d.org,dt:dt,live:false};
+  return {A:ip(d.A,x),V:ip(d.V,x),I:ip(d.I,x),org:d.org,dt:dt,sc:sc,live:false};
 }
 function target(f){
   var post=f.org!==null&&f.dt>f.org,A=f.A,pos;
   if(!post){pos=A<0.05?0:A<0.5?sm((A-0.05)/0.45):1+sm((A-0.5)/0.42)}
   else pos=2+sm((0.92-A)/0.8);
-  return {pos:cl(pos,0,3),F:cl(f.V/0.8,0,1),pg:post?0:sm((A-0.72)/0.2),post:post,I:f.I,A:A};
+  return {pos:cl(pos,0,3),F:cl(f.V/0.8,0,1),pg:post?0:sm((A-0.72)/0.2),post:post,I:f.I,A:A,sc:f.sc||0};
 }
 function drawImg(k,x,y,rot,sc,al,flip){
   var im=IM[k],m=AS[k];if(!im||!im.complete||!im.naturalWidth)return;
@@ -3184,9 +3184,13 @@ function frame(ts){
   if(!reduce&&st.pg>0.25){for(var q=0;q<7;q++){var an=q*0.9+tNow*0.4,rr=70+28*(q%3),tw=0.5+0.5*Math.sin(tNow*4+q*1.7);star(hc[0]+Math.cos(an)*rr*1.35,hc[1]+Math.sin(an)*rr*0.95,5+6*tw,st.pg*tw*0.9)}}
   // falling petals
   if(!reduce&&T.post&&T.I>0.33&&tNow-lastSpawn>0.55&&petals.length<14){lastSpawn=tNow;petals.push({x:hc[0]+(Math.random()-0.5)*90,y:hc[1]+10,vx:(Math.random()-0.5)*24,vy:22+Math.random()*16,r:Math.random()*6,vr:(Math.random()-0.5)*2.2,k:'p'+(1+Math.floor(Math.random()*4)),life:0,sc:0.42+Math.random()*0.25,ph:Math.random()*6})}
-  for(var j=petals.length-1;j>=0;j--){var pt=petals[j];pt.life+=dtS;pt.x+=(pt.vx+Math.sin(pt.life*2+pt.ph)*22)*dtS;pt.y+=pt.vy*dtS;pt.r+=pt.vr*dtS;
-    if(pt.y>=FY-2){pt.y=FY-2+(pt.ph%4);pt.vy=0;pt.vx=0;pt.vr=0;pt.rest=(pt.rest||0)+dtS}var al=pt.rest?cl(1-(pt.rest-5)/2,0,1):1;if(pt.rest>7){petals.splice(j,1);continue}
-    var m2=AS[pt.k],i2=IM[pt.k];ctx.save();ctx.translate(pt.x,pt.y);ctx.rotate(pt.r);ctx.globalAlpha=al;ctx.drawImage(i2,-m2.w*pt.sc/2,-m2.h*pt.sc/2,m2.w*pt.sc,m2.h*pt.sc);ctx.restore()}
+  for(var j=petals.length-1;j>=0;j--){var pt=petals[j],mg=(T.sc===1||T.sc===2),gk=mg?0.07:(T.sc===3?1.6:1);pt.life+=dtS;pt.x+=(pt.vx*(mg?0.4:1)+Math.sin(pt.life*(mg?1:2)+pt.ph)*(mg?9:22))*dtS;pt.y+=(mg?pt.vy*gk+Math.sin(pt.life*0.8+pt.ph)*3:pt.vy*gk)*dtS;pt.r+=pt.vr*(mg?0.35:1)*dtS;
+    var jlim=JW*0.34-AS[pt.k].w*pt.sc*0.3;if(pt.x>BX+jlim){pt.x=BX+jlim;pt.vx=-Math.abs(pt.vx)*0.5}else if(pt.x<BX-jlim){pt.x=BX-jlim;pt.vx=Math.abs(pt.vx)*0.5}
+    if(mg&&pt.y>=FY-30)pt.y=FY-30;if(!mg&&!pt.rest&&pt.y>=FY-6){pt.rest=0.001;pt.ry=FY-9+(pt.ph%4)*1.6}
+    if(pt.rest){pt.y+=(pt.ry-pt.y)*Math.min(1,dtS*10);pt.vy=0;pt.vx=0;pt.vr=0;pt.rest+=dtS;var lm=jlim*0.7;if(pt.x>BX+lm)pt.x=BX+lm;else if(pt.x<BX-lm)pt.x=BX-lm;if(!T.post)pt.fade=(pt.fade||0)+dtS}
+    pt.sq=(pt.sq===undefined?1:pt.sq)+((pt.rest?0.4:1)-(pt.sq===undefined?1:pt.sq))*Math.min(1,dtS*9);
+    if(mg&&pt.life>11)pt.fade=Math.max(pt.fade||0,(pt.life-11)*0.5);var al=pt.fade?cl(1-pt.fade/1.5,0,1):1;if(pt.fade>1.5){petals.splice(j,1);continue}
+    var m2=AS[pt.k],i2=IM[pt.k];ctx.save();ctx.translate(pt.x,pt.y);ctx.scale(1,pt.sq);ctx.rotate(pt.r);ctx.globalAlpha=al;ctx.drawImage(i2,-m2.w*pt.sc/2,-m2.h*pt.sc/2,m2.w*pt.sc,m2.h*pt.sc);ctx.restore()}
   var jim=IM.jar_front,nW=jim.naturalWidth,nH=jim.naturalHeight,cut=Math.round(nH*SY0/jm.h);
   ctx.drawImage(jim,0,0,nW,cut,(W-JW)/2,JY,JW,SY0*js);
   ctx.drawImage(jim,0,cut,nW,nH-cut,(W-JW)/2,JY+SY0*js,JW,(jm.h-SY0)*js*KZ);
